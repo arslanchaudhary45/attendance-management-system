@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Session {{ sheet.session.date }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>Session — {{ sheet.session.date }}{% if sheet.session.topic %} &middot; {{ sheet.session.topic }}{% endif %}</h2>
+  <p class="help">Mark each student present, absent or late. Re-marking updates the record.</p>
+  <form method="post" action="{{ url_for('mark_all', session_id=sheet.session.id) }}" style="margin-bottom: 12px;">
+    <div class="form-row">
+      <div class="field"><label for="allstatus">Mark everyone</label>
+        <select id="allstatus" name="status">{% for s in statuses %}<option value="{{ s }}">{{ s }}</option>{% endfor %}</select>
+      </div>
+    </div>
+    <button class="btn secondary" type="submit">Mark all</button>
+  </form>
+  <table>
+    <thead><tr><th>Student</th><th>Status</th><th>Mark</th></tr></thead>
+    <tbody>
+      {% for row in sheet.rows %}
+      <tr>
+        <td><strong>{{ row.student.name }}</strong><br><span class="help">{{ row.student.roll }}</span></td>
+        <td>{% if row.status %}<span class="badge {{ 'green' if row.status == 'present' else 'amber' if row.status == 'late' else 'red' }}">{{ row.status }}</span>{% else %}<span class="badge gray">unmarked</span>{% endif %}</td>
+        <td>
+          <form class="inline" method="post" action="{{ url_for('mark', session_id=sheet.session.id) }}">
+            <input type="hidden" name="student_id" value="{{ row.student.id }}">
+            <select name="status">{% for s in statuses %}<option value="{{ s }}" {{ 'selected' if s == row.status else '' }}>{{ s }}</option>{% endfor %}</select>
+            <button class="btn small" type="submit">Save</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="btn-row"><a class="btn secondary" href="{{ url_for('index') }}">Back to dashboard</a></div>
+</div>
+{% endblock %}

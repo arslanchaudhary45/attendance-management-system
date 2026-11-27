@@ -1,0 +1,118 @@
+{
+  "students": [
+    {
+      "id": 1,
+      "name": "Arslan Nasir",
+      "roll": "FA23-BSE-020"
+    },
+    {
+      "id": 2,
+      "name": "Ayesha Khan",
+      "roll": "FA23-BSE-021"
+    },
+    {
+      "id": 3,
+      "name": "Bilal Ahmed",
+      "roll": "FA23-BSE-022"
+    },
+    {
+      "id": 4,
+      "name": "Fatima Noor",
+      "roll": "FA23-BSE-023"
+    }
+  ],
+  "courses": [
+    {
+      "id": 1,
+      "code": "CSC337",
+      "title": "Advanced Web Technologies"
+    },
+    {
+      "id": 2,
+      "code": "CSC334",
+      "title": "Parallel & Distributed Computing"
+    }
+  ],
+  "sessions": [
+    {
+      "id": 1,
+      "course_id": 1,
+      "date": "2026-11-23",
+      "topic": "REST APIs"
+    },
+    {
+      "id": 2,
+      "course_id": 1,
+      "date": "2026-11-24",
+      "topic": "GraphQL"
+    },
+    {
+      "id": 3,
+      "course_id": 2,
+      "date": "2026-11-23",
+      "topic": "Threads"
+    }
+  ],
+  "records": [
+    {
+      "id": 1,
+      "session_id": 1,
+      "student_id": 1,
+      "status": "present"
+    },
+    {
+      "id": 2,
+      "session_id": 1,
+      "student_id": 2,
+      "status": "present"
+    },
+    {
+      "id": 3,
+      "session_id": 1,
+      "student_id": 3,
+      "status": "absent"
+    },
+    {
+      "id": 4,
+      "session_id": 1,
+      "student_id": 4,
+      "status": "late"
+    },
+    {
+      "id": 5,
+      "session_id": 2,
+      "student_id": 1,
+      "status": "present"
+    },
+    {
+      "id": 6,
+      "session_id": 2,
+      "student_id": 2,
+      "status": "late"
+    },
+    {
+      "id": 7,
+      "session_id": 2,
+      "student_id": 3,
+      "status": "present"
+    },
+    {
+      "id": 8,
+      "session_id": 2,
+      "student_id": 4,
+      "status": "present"
+    },
+    {
+      "id": 9,
+      "session_id": 3,
+      "student_id": 1,
+      "status": "absent"
+    },
+    {
+      "id": 10,
+      "session_id": 3,
+      "student_id": 2,
+      "status": "present"
+    }
+  ]
+}
